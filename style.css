@@ -15,6 +15,7 @@
   --accent-hover: #98344f;
   --accent-soft: #f4eaed;
   --border: #e7e1de;
+  --focus: #98344f;
 
   --header-bg: #6e2639;
   --header-text: #ffffff;
@@ -38,6 +39,7 @@
     --accent-hover: #f6c9d5;
     --accent-soft: #33202a;
     --border: #3a2f33;
+    --focus: #eaa5b8;
 
     --header-bg: #4c1a27;
     --footer-bg: #2a0f17;
@@ -75,8 +77,14 @@ img {
 }
 
 :focus-visible {
-  outline: 3px solid var(--maroon-light);
+  outline: 3px solid var(--focus);
   outline-offset: 2px;
+}
+
+/* The header and footer are maroon, so the focus outline is white there */
+.site-header :focus-visible,
+.site-footer :focus-visible {
+  outline-color: #ffffff;
 }
 
 .container {
@@ -339,6 +347,7 @@ a.card:hover {
 .figure img {
   display: block;
   width: 100%;
+  max-width: 930px; /* 900px image + padding and border, so it is never stretched */
   height: auto;
   padding: 14px;
   border: 1px solid var(--border);
